@@ -15,7 +15,7 @@ Let's create a few folders to organize our files. This guide presumes that every
 Open terminal and run this command from your home directory (~/):
 
 ```
-cd /home/pi/ && mkdir sdk-folder && mkdir logs && cd sdk-folder && mkdir sdk-build sdk-source third-party application-necessities && cd application-necessities && mkdir sound-files cd /home/pi/logs/ && mkdir audioResponses
+cd /home/pi/ && mkdir sdk-folder && mkdir logs && cd sdk-folder && mkdir sdk-build sdk-source third-party application-necessities && cd application-necessities && mkdir sound-files && cd /home/pi/logs/ && mkdir audioResponses
 ```
 
 ### Install dependencies
