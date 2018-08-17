@@ -70,7 +70,7 @@ pip install commentjson
 
    **NOTE**: This is sample cmake command configured for the sample app. There are other cmake options available for use outside of this project -- for the full list [click here](https://github.com/alexa/avs-device-sdk/wiki/Build-Options).  
 
-1. Here's the fun part, let's build! For this project we're only building the sample app. Run this command:
+2. Here's the fun part, let's build! For this project we're only building the sample app. Run this command:
    `make SampleApp `
 
    **NOTE**: The `j2` flag allows you to run 2 proccesses in parallel, which should speed up the build. Try the `-j3` or `-j4` option if you're feeling bold, but you run the risk of overheating the Pi (maybe even melting it) **The Build process can freeze because of paralell building dependencies. In that case, restart the Pi and continue with the make command with one thread.**
@@ -264,6 +264,18 @@ If you are using `PulseAudio`, you **must** disable `PulseAudio` Bluetooth plugi
        pulseaudio --start
        ```
        
+
+## Interpreter Server
+
+1. Complete The Alexa Skills setup [Here](https://github.com/Floyd0122/avs-device-sdk/wiki/Alexa-Skills-setup)
+
+2. Run the Script:
+
+   ```bash
+   /home/pi/sdk-folder/sdk-source/avs-device-sdk/interpreter-server/server.py
+   ```
+
+3. Complete the interactive config setup for the iMirror and BuzzBox.
 
 ## Next Steps
 
