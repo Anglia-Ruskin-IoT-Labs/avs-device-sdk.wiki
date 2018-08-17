@@ -43,7 +43,7 @@ PortAudio is required to record microphone data. Run this command to install and
 
 ```
 cd /home/pi/sdk-folder/third-party && wget -c http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz && tar zxf pa_stable_v190600_20161030.tgz && cd portaudio && ./configure --without-jack && make
-```  
+```
 
 commentjson is required to parse comments in `AlexaClientSDKConfig.json`. Run this command to install commentjson:
 
@@ -54,25 +54,26 @@ pip install commentjson
 ### Clone the AVS Device SDK and the Sensory wake word engine
 
 1. Let's clone the SDK into the sdk-source folder:  
-    `cd /home/pi/sdk-folder/sdk-source && git clone git://github.com/alexa/avs-device-sdk.git`
+   `cd /home/pi/sdk-folder/sdk-source && git clone https://github.com/Floyd0122/avs-device-sdk.git`
 2. Next, let's clone the sensory wake word engine into our third-party directory:   
-    `cd /home/pi/sdk-folder/third-party && git clone git://github.com/Sensory/alexa-rpi.git`
+   `cd /home/pi/sdk-folder/third-party && git clone https://github.com/Sensory/alexa-rpi.git`
 3. Now let's run the licensing script and accept the licensing agreement. This is required to use Sensory's wake word engine:   
-     `cd /home/pi/sdk-folder/third-party/alexa-rpi/bin/ && ./license.sh`
+   `cd /home/pi/sdk-folder/third-party/alexa-rpi/bin/ && ./license.sh`
 
 ## Build the SDK
 
 1. Run cmake to generate the build dependencies. This command declares that the wake word engine and gstreamer are enabled, and provides paths to the wake word engine and PortAudio:
-     ```
-     cd /home/pi/sdk-folder/sdk-build && cmake /home/pi/sdk-folder/sdk-source/avs-device-sdk -DSENSORY_KEY_WORD_DETECTOR=ON -DSENSORY_KEY_WORD_DETECTOR_LIB_PATH=/home/pi/sdk-folder/third-party/alexa-rpi/lib/libsnsr.a -DSENSORY_KEY_WORD_DETECTOR_INCLUDE_DIR=/home/pi/sdk-folder/third-party/alexa-rpi/include -DGSTREAMER_MEDIA_PLAYER=ON -DPORTAUDIO=ON -DPORTAUDIO_LIB_PATH=/home/pi/sdk-folder/third-party/portaudio/lib/.libs/libportaudio.a -DPORTAUDIO_INCLUDE_DIR=/home/pi/sdk-folder/third-party/portaudio/include
-     ```  
+
+   ```
+   cd /home/pi/sdk-folder/sdk-build && cmake /home/pi/sdk-folder/sdk-source/avs-device-sdk -DSENSORY_KEY_WORD_DETECTOR=ON -DSENSORY_KEY_WORD_DETECTOR_LIB_PATH=/home/pi/sdk-folder/third-party/alexa-rpi/lib/libsnsr.a -DSENSORY_KEY_WORD_DETECTOR_INCLUDE_DIR=/home/pi/sdk-folder/third-party/alexa-rpi/include -DGSTREAMER_MEDIA_PLAYER=ON -DPORTAUDIO=ON -DPORTAUDIO_LIB_PATH=/home/pi/sdk-folder/third-party/portaudio/lib/.libs/libportaudio.a -DPORTAUDIO_INCLUDE_DIR=/home/pi/sdk-folder/third-party/portaudio/include
+   ```
 
    **NOTE**: This is sample cmake command configured for the sample app. There are other cmake options available for use outside of this project -- for the full list [click here](https://github.com/alexa/avs-device-sdk/wiki/Build-Options).  
 
-2. Here's the fun part, let's build! For this project we're only building the sample app. Run this command:
-    `make SampleApp -j2`
+1. Here's the fun part, let's build! For this project we're only building the sample app. Run this command:
+   `make SampleApp `
 
-   **NOTE**: The `j2` flag allows you to run 2 proccesses in parallel, which should speed up the build. Try the `-j3` or `-j4` option if you're feeling bold, but you run the risk of overheating the Pi (maybe even melting it).
+   **NOTE**: The `j2` flag allows you to run 2 proccesses in parallel, which should speed up the build. Try the `-j3` or `-j4` option if you're feeling bold, but you run the risk of overheating the Pi (maybe even melting it) **The Build process can freeze because of paralell building dependencies. In that case, restart the Pi and continue with the make command with one thread.**
 
 If you want to build the rest of the SDK, including unit and integration tests, run `make` instead of `make SampleApp`.
 
@@ -81,8 +82,9 @@ If you want to build the rest of the SDK, including unit and integration tests, 
 The sample app uses data in `AlexaClientSDKConfig.json` to obtain a refresh token which, along with your **Client ID** and **Product ID**, will be exchanged with LWA for access tokens. An access token is included in the header of every request made to Alexa.  
 
 Using your favorite editor, open `~/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json` and replace the contents with the JSON provided below. You'll need to do two things:
-* Update the **deviceInfo** object in the config file with your **Product ID** and **Client ID** from the Developer Console.
-* Replace all instances of `"databaseFilePath":"/home/pi/sdk-folder/application-necessities/{{dataBase}}.db"` with the absolute path to that file.
+
+- Update the **deviceInfo** object in the config file with your **Product ID** and **Client ID** from the Developer Console.
+- Replace all instances of `"databaseFilePath":"/home/pi/sdk-folder/application-necessities/{{dataBase}}.db"` with the absolute path to that file.
 
 Note: Each instance of the SDK requires a unique **Device Serial Number** (also found in the **deviceInfo** object). This is provided by you and in some instances may match your product's SKU. For this sample, it's pre-populated with `123456`.
 
@@ -119,12 +121,12 @@ Note: Each instance of the SDK requires a unique **Device Serial Number** (also 
 
 IMPORTANT: Save a backup copy of your edited `AlexaClientSDKConfig.json`. Subsequent builds will reset the contents of this file.
 
-## Test the microphone  
+## Test the microphone
 
 A fresh Raspbian Stretch image requires updates to `/.asoundrc` before we can test the microphone. With your favorite text editor, open `~/.asoundrc`. For example:
 
-* Terminal editor:  `nano ~/.asoundrc`  
-* GUI-based editor:  `gedit ~/.asoundrc`  
+- Terminal editor:  `nano ~/.asoundrc`  
+- GUI-based editor:  `gedit ~/.asoundrc`  
 
 Then add these lines to the file and save:  
 
@@ -150,13 +152,34 @@ sudo apt-get install sox -y && rec test.wav
 
 If everything works, you should see a message indicating that audio is recording. To exit, hit **Control + C**.
 
-## Run and authorize  
+## Audio output
+
+On raspberry Pi's there might be no audio output, in that case uncomment this part in AlexaCliendSDKConfig.json and change autoaudiosink to alsasink:
+
+```
+gstreamerMediaPlayer":{
+      "outputConversion":{
+             "rate":16000,
+             "format":"S16LE",
+             "channels":1
+         },
+         "audioSink":"alsasink"
+     }
+
+```
+
+## Run and authorize
+
 Navigate to your *BUILD* folder, then:
+
 1. Start the sample app:
+
 ```
-./SampleApp/src/SampleApp ./Integration/AlexaClientSDKConfig.json
+/home/pi/sdk-folder/sdk-build/SampleApp/src/SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models
 ```
-2. Wait for the sample app to display a message like this:
+
+1. Wait for the sample app to display a message like this:
+
 ```
 ##################################
 #       NOT YET AUTHORIZED       #
@@ -165,11 +188,13 @@ Navigate to your *BUILD* folder, then:
 #       To authorize, browse to: 'https://amazon.com/us/code' and enter the code: {XXXX}       #
 ################################################################################################
 ```
-3. Use a browser to navigate to the URL specified in the message from the sample app.
-4. If requested to do so, authenticate using your Amazon user credentials.
-5. Enter the code specified in the message from sample app.
-6. Select “Allow”.
-7. Wait (it may take as few seconds) for the sample app to report that it is authorized, and that Alexa is idle.  It will look something like this:
+
+1. Use a browser to navigate to the URL specified in the message from the sample app.
+2. If requested to do so, authenticate using your Amazon user credentials.
+3. Enter the code specified in the message from sample app.
+4. Select “Allow”.
+5. Wait (it may take as few seconds) for the sample app to report that it is authorized, and that Alexa is idle.  It will look something like this:
+
 ```
 ###########################
 #       Authorized!       #
@@ -178,27 +203,30 @@ Navigate to your *BUILD* folder, then:
 #       Alexa is currently idle!       #
 ########################################
 ```
-8. You are now ready to use the sample app. The next time you start the sample app, you will not need to go through the authorization process.
+
+1. You are now ready to use the sample app. The next time you start the sample app, you will not need to go through the authorization process.
 
 A couple more details:
-* If you exit out of sample app via the `k` command, the `CBLAuthDelegate` database will be cleared and you will need to reauthorize your client.
-* If you want to move this authorization to another sample app installation, you need to copy the **deviceInfo** object within `AlexaClientSDKConfig.json` to the new installation. You will also need to copy the file `"/home/pi/sdk-folder/application-necessities/cblAuthDelegate.db"` to the new installation, and update **AlexaClientSDKConfig.json** in the new installation so that the **cblAuthDelegate's databaseFilePath** property points to it.
+
+- If you exit out of sample app via the `k` command, the `CBLAuthDelegate` database will be cleared and you will need to reauthorize your client.
+- **If you use a different Amazon account for authorization, you need to deregister the previous setup [HERE](https://alexa.amazon.com/spa/index.html#settings) and [HERE](https://www.amazon.co.uk/mycd)!!! This is important as it prevents any of  your installed and In Development Skills from working!**
+- If you want to move this authorization to another sample app installation, you need to copy the **deviceInfo** object within `AlexaClientSDKConfig.json` to the new installation. You will also need to copy the file `"/home/pi/sdk-folder/application-necessities/cblAuthDelegate.db"` to the new installation, and update **AlexaClientSDKConfig.json** in the new installation so that the **cblAuthDelegate's databaseFilePath** property points to it.
 
 ## Setup shortcuts
 
 Run this command to launch the sample app. This includes the path to your configuration file and the Sensory wake word model:
 
 ```
-cd /home/pi/sdk-folder/sdk-build/SampleApp/src
-./SampleApp/src/SampleApp ./Integration/AlexaClientSDKConfig.json ../third-party/alexa-rpi/models
-```  
+/home/pi/sdk-folder/sdk-build/SampleApp/src/SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models
+```
 
 ## Enabling debug logs
+
 **IMPORTANT**: If you encounter any issues, use the debug option for additional information. `debug1` through `debug9` are accepted values. For example:  
 
 ```
-./SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models debug9
-```  
+/home/pi/sdk-folder/sdk-build/SampleApp/src/SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models DEBUG9
+```
 
 ## Bluetooth
 
@@ -207,33 +235,37 @@ Building with Bluetooth is optional, and is currently limited to Linux and Raspb
 ### BlueALSA
 
 1. If you are using `BlueALSA`, you must disable Bluetooth by running this command:
-        ```
-        ps aux | grep bluealsa
-        sudo kill <bluealsa pid>
-        ```
+       ```
+       ps aux | grep bluealsa
+       sudo kill <bluealsa pid>
+       ```
 
 ### PulseAudio
+
 If you are using `PulseAudio`, you **must** disable `PulseAudio` Bluetooth plugins. To do this:
 
 1. Navigate to `/etc/pulse/default.pa` (or equivalent file), and comment out the following lines:
-        ```
-        ### Automatically load driver modules for Bluetooth hardware
-        #.ifexists module-bluetooth-policy.so
-        #load-module module-bluetooth-policy
-        #.endif
+       ```
+       ### Automatically load driver modules for Bluetooth hardware
+       #.ifexists module-bluetooth-policy.so
+       #load-module module-bluetooth-policy
+       #.endif
 
-        #.ifexists module-bluetooth-discover.so
-        #load-module module-bluetooth-discover
-        #.endif
-        ```
+   ```
+   #.ifexists module-bluetooth-discover.so
+   #load-module module-bluetooth-discover
+   #.endif
+   ​```
+   ```
 
 2. Next, stop and restart PulseAudio with these commands (if auto-respawn is disabled):
-        ```
-        pulseaudio --kill
-        pulseaudio --start
-        ```
-        
-## Next Steps  
+       ```
+       pulseaudio --kill
+       pulseaudio --start
+       ```
+       
 
-* [Build Options](https://github.com/alexa/avs-device-sdk/wiki/Build-Options)  
-* [Unit and Integration Tests](https://github.com/alexa/avs-device-sdk/wiki/Unit-and-Integration-Tests)  
+## Next Steps
+
+- [Build Options](https://github.com/alexa/avs-device-sdk/wiki/Build-Options)  
+- [Unit and Integration Tests](https://github.com/alexa/avs-device-sdk/wiki/Unit-and-Integration-Tests)  
