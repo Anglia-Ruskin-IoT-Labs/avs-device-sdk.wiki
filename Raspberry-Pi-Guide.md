@@ -228,56 +228,23 @@ Run this command to launch the sample app. This includes the path to your config
 /home/pi/sdk-folder/sdk-build/SampleApp/src/SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models DEBUG9
 ```
 
-## Bluetooth
+​    
 
-Building with Bluetooth is optional, and is currently limited to Linux and Raspberry Pi. This release supports `A2DP-SINK` and `AVRCP` profiles. In order to use Bluetooth for these platforms, you must install all Bluetooth [dependencies]() and **disable any processes which obtain an incoming Bluetooth audio stream**, such as:
+# Interpreter Server
 
-### BlueALSA
-
-1. If you are using `BlueALSA`, you must disable Bluetooth by running this command:
-       ```
-       ps aux | grep bluealsa
-       sudo kill <bluealsa pid>
-       ```
-
-### PulseAudio
-
-If you are using `PulseAudio`, you **must** disable `PulseAudio` Bluetooth plugins. To do this:
-
-1. Navigate to `/etc/pulse/default.pa` (or equivalent file), and comment out the following lines:
-       ```
-       ### Automatically load driver modules for Bluetooth hardware
-       #.ifexists module-bluetooth-policy.so
-       #load-module module-bluetooth-policy
-       #.endif
-
-   ```
-   #.ifexists module-bluetooth-discover.so
-   #load-module module-bluetooth-discover
-   #.endif
-   ​```
-   ```
-
-2. Next, stop and restart PulseAudio with these commands (if auto-respawn is disabled):
-       ```
-       pulseaudio --kill
-       pulseaudio --start
-       ```
-       
-
-## Interpreter Server
+The Interpreter receives the RenderTemplate payloads from the Alexa Device SDK, decides where to send it based on the textfields, and sends the commands to the implemented devices (iMirror and BuzzBox at the moment) if they are available and set up. See the iMirror Documentation [here](https://github.com/Floyd0122/imirror).
 
 1. Complete The Alexa Skills setup [Here](https://github.com/Floyd0122/avs-device-sdk/wiki/Alexa-Skills-setup)
 
-2. Run the Script:
+2. Run the server:
 
    ```bash
    /home/pi/sdk-folder/sdk-source/avs-device-sdk/interpreter-server/server.py
    ```
 
-3. Complete the interactive config setup for the iMirror and BuzzBox.
+3. At first run the config file is missing, so the interactive config setup will start. Complete it for the iMirror and BuzzBox. It requires the iMirror API IP address, port and the endpoint name for sending alexa conversations and info as text (**alexa** by default), and the Buzzbox IP and port.
 
 ## Next Steps
 
-- [Build Options](https://github.com/alexa/avs-device-sdk/wiki/Build-Options)  
-- [Unit and Integration Tests](https://github.com/alexa/avs-device-sdk/wiki/Unit-and-Integration-Tests)  
+- For further help see the original Alexa Device SDK [here](https://github.com/alexa/avs-device-sdk)
+
