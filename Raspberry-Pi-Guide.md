@@ -54,7 +54,7 @@ pip install commentjson
 ### Clone the AVS Device SDK and the Sensory wake word engine
 
 1. Let's clone the SDK into the sdk-source folder:  
-   `cd /home/pi/sdk-folder/sdk-source && git clone https://github.com/Floyd0122/avs-device-sdk.git`
+   `cd /home/pi/sdk-folder/sdk-source && git clone https://github.com/Anglia-Ruskin-IoT-Labs/avs-device-sdk.git`
 2. Next, let's clone the sensory wake word engine into our third-party directory:   
    `cd /home/pi/sdk-folder/third-party && git clone https://github.com/Sensory/alexa-rpi.git`
 3. Now let's run the licensing script and accept the licensing agreement. This is required to use Sensory's wake word engine:   
