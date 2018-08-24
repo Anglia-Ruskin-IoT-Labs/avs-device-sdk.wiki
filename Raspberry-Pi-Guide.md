@@ -238,9 +238,9 @@ The Interpreter receives the RenderTemplate payloads from the Alexa Device SDK, 
 1. Complete The Alexa Skills setup [Here](https://github.com/Floyd0122/avs-device-sdk/wiki/Alexa-Skills-setup)
 
 2. Install the requirements
-   '''bash
+   ```bash
    cd /home/pi/sdk-folder/sdk-source/avs-device-sdk/interpreter-server && pip3 install -r requirements.txt
-   '''
+   ```
 
 3. Run the server:
 
@@ -251,10 +251,10 @@ The Interpreter receives the RenderTemplate payloads from the Alexa Device SDK, 
 4. At first run the config file is missing, so the interactive config setup will start. Complete it for the iMirror and BuzzBox. It requires the iMirror API IP address, port and the endpoint name for sending alexa conversations and info as text (**alexa** by default), and the Buzzbox IP and port.
 
 5. Add these two lines to /home/pi/.config/lxsession/LXDE-pi/autostart:
-   '''bash
+   ```bash
    @lxterminal -e /home/pi/sdk-folder/sdk-source/avs-device-sdk/interpreter-server/server.py
    @lxterminal -e /home/pi/sdk-folder/sdk-build/SampleApp/src/SampleApp /home/pi/sdk-folder/sdk-build/Integration/AlexaClientSDKConfig.json /home/pi/sdk-folder/third-party/alexa-rpi/models
-   '''
+   ```
 
 ## Next Steps
 
